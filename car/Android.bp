@@ -1,0 +1,10 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// RPI5_CAR: car/ is its own Soong namespace, separate from device/brcm/rpi5, so the
+// hardware-independent car modules here can be used by the emulator test product
+// (rpi5_car_emu_x86_64) without exposing the Pi hardware modules to it. car_common.mk adds
+// this namespace to PRODUCT_SOONG_NAMESPACES.
+soong_namespace {
+}

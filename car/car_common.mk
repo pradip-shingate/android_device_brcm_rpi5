@@ -16,3 +16,11 @@ RPI5_CAR_COMMON_PATH := device/brcm/rpi5/car
 # Boot animation (car_generic_system.mk installs bootanimation-832.zip here).
 PRODUCT_COPY_FILES += \
     $(RPI5_CAR_COMMON_PATH)/bootanimation.zip:$(TARGET_COPY_OUT_SYSTEM)/media/bootanimation.zip
+
+# Soong modules under car/ live in their own namespace (see car/Android.bp).
+PRODUCT_SOONG_NAMESPACES += $(RPI5_CAR_COMMON_PATH)
+
+# Hide all CarSystemUI system bars, so end users only interact with the
+# launcher (car/overlay/CarSystemUIRpiOverlay).
+PRODUCT_PACKAGES += \
+    CarSystemUIRpiOverlay

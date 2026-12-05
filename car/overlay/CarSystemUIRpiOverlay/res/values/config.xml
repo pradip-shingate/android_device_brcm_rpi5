@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources>
+    <!--
+        RPI5_CAR: hide all system bars so end users only interact with the launcher. Settings,
+        notifications, volume and the app switcher are then unreachable from the screen (adb
+        still works). The defaults are in packages/apps/Car/SystemUI/res/values/config.xml.
+    -->
+    <bool name="config_enableTopSystemBar">false</bool>
+    <bool name="config_enableBottomSystemBar">false</bool>
+    <bool name="config_enableLeftSystemBar">false</bool>
+    <bool name="config_enableRightSystemBar">false</bool>
+
+    <!--
+        RPI5_CAR: the default TopNotificationPanelViewMediator requires the top bar, and
+        SystemBarConfigsImpl.checkSystemBarEnabledForNotificationPanel() throws (crashing
+        SystemUI) when it is used with the top bar disabled. Use the base mediator, which is
+        not tied to any bar.
+    -->
+    <string name="config_notificationPanelViewMediator" translatable="false">com.android.systemui.car.notification.NotificationPanelViewMediator</string>
+</resources>

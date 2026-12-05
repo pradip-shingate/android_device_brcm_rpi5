@@ -1,0 +1,11 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// RPI5_CAR: CarSystemUI customisations, installed from car/car_common.mk.
+runtime_resource_overlay {
+    name: "CarSystemUIRpiOverlay",
+    resource_dirs: ["res"],
+    sdk_version: "current",
+    vendor: true,
+}
