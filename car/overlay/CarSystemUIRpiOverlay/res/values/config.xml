@@ -5,20 +5,16 @@
 
 <resources>
     <!--
-        RPI5_CAR: hide all system bars so end users only interact with the launcher. Settings,
-        notifications, volume and the app switcher are then unreachable from the screen (adb
-        still works). The defaults are in packages/apps/Car/SystemUI/res/values/config.xml.
+        RPI5_CAR: system bar visibility is switched at runtime by the launcher's Admin button.
+        The bars stay enabled here; with config_remoteInsetsControllerControlsSystemBars set
+        (car/overlay/FrameworkResRpiCarOverlay), persistency 3 makes CarSystemUI's
+        DisplaySystemBarsController follow BarControlPolicy, which reads the global setting
+        android.car.SYSTEM_BAR_VISIBILITY_OVERRIDE and reacts to changes immediately:
+          "immersive.full=*"  hide the status and navigation bars for every app
+          "" or unset         show them
+        Users can't swipe the bars back in, because
+        config_remoteInsetsControllerSystemBarsCanBeShownByUserAction defaults to false.
+        The defaults are in packages/apps/Car/SystemUI/res/values/config.xml.
     -->
-    <bool name="config_enableTopSystemBar">false</bool>
-    <bool name="config_enableBottomSystemBar">false</bool>
-    <bool name="config_enableLeftSystemBar">false</bool>
-    <bool name="config_enableRightSystemBar">false</bool>
-
-    <!--
-        RPI5_CAR: the default TopNotificationPanelViewMediator requires the top bar, and
-        SystemBarConfigsImpl.checkSystemBarEnabledForNotificationPanel() throws (crashing
-        SystemUI) when it is used with the top bar disabled. Use the base mediator, which is
-        not tied to any bar.
-    -->
-    <string name="config_notificationPanelViewMediator" translatable="false">com.android.systemui.car.notification.NotificationPanelViewMediator</string>
+    <integer name="config_systemBarPersistency">3</integer>
 </resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources>
+    <!--
+        RPI5_CAR: let CarSystemUI (DisplaySystemBarsController) control system bar visibility,
+        so the launcher's Admin button can hide and show the bars at runtime. See
+        car/overlay/CarSystemUIRpiOverlay. config_remoteInsetsControllerSystemBarsCanBeShownByUserAction
+        stays false, so users can't swipe hidden bars back in.
+    -->
+    <bool name="config_remoteInsetsControllerControlsSystemBars">true</bool>
+</resources>

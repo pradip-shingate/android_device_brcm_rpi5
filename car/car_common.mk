@@ -20,7 +20,8 @@ PRODUCT_COPY_FILES += \
 # Soong modules under car/ live in their own namespace (see car/Android.bp).
 PRODUCT_SOONG_NAMESPACES += $(RPI5_CAR_COMMON_PATH)
 
-# Hide all CarSystemUI system bars, so end users only interact with the
-# launcher (car/overlay/CarSystemUIRpiOverlay).
+# Let the launcher's Admin button hide and show the system bars at runtime
+# (car/overlay/CarSystemUIRpiOverlay explains how).
 PRODUCT_PACKAGES += \
-    CarSystemUIRpiOverlay
+    CarSystemUIRpiOverlay \
+    FrameworkResRpiCarOverlay
